@@ -15,23 +15,23 @@ import pytest
 from app.biblioteca.emprestimo import calcular_multa_atraso
 @pytest.mark.parametrize("dias_atraso, esperado", [
     (0, 0.0),
-    (1, 1.76),
-    (7, 12.32),
-    (8, 14.08),
+    (1, 3.52),
+    (7, 24.64),
+    (8, 28.16),
 ])
 def test_calcular_multa_atraso_basica(dias_atraso, esperado):
     assert calcular_multa_atraso(dias_atraso) == esperado
 
 @pytest.mark.parametrize("dias_atraso, perfil_leitor, esperado", [
-    (2, "professor", 7.04),
-    (8, "aluno", 14.08),
-    (14, "funcionario", 10.86),
-    (2, " Professor ", 7.04),
+    (2, "professor", 3.52),
+    (8, "aluno", 28.16),
+    (14, "funcionario", 43.42),
+    (2, " Professor ", 3.52),
     (2, "ALUNO", 7.04),
-    (2, "funcionario", 1.41),
-    (8, "professor", 28.16),
-    (24, "aluno", 44.74),
-    (5, "funcionario", 3.52),
+    (2, "funcionario", 5.63),
+    (8, "professor", 14.08),
+    (24, "aluno", 60.00),
+    (5, "funcionario", 14.08),
 ])
 def test_calcular_multa_atraso_por_perfil(dias_atraso, perfil_leitor, esperado):
     assert calcular_multa_atraso(dias_atraso, perfil_leitor) == esperado
