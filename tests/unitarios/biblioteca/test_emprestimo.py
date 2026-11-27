@@ -10,3 +10,14 @@
 #          (Fase Novo Green) e refatore com dicionario (Fase Novo Refactor).
 # ==============================================================================
 
+import pytest
+
+from app.biblioteca.emprestimo import calcular_multa_atraso
+@pytest.mark.parametrize("dias_atraso, esperado", [
+    (0, 0.0),
+    (1, 0.0),
+    (7, 4.0),
+    (8, 8.0),
+])
+def test_calcular_multa_atraso_basica(dias_atraso, esperado):
+    assert calcular_multa_atraso(dias_atraso) == esperado
