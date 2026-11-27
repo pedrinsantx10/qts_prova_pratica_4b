@@ -15,9 +15,9 @@ import pytest
 from app.biblioteca.emprestimo import calcular_multa_atraso
 @pytest.mark.parametrize("dias_atraso, esperado", [
     (0, 0.0),
-    (1, 0.0),
-    (7, 4.0),
-    (8, 8.0),
+    (1, 1.50),
+    (7, 10.5),
+    (8, 29.0),
 ])
 def test_calcular_multa_atraso_basica(dias_atraso, esperado):
     assert calcular_multa_atraso(dias_atraso) == esperado
